@@ -22,7 +22,8 @@ class ConfirmAllIn(BaseModel):
 
 
 class RejectIn(BaseModel):
-    reason: str = Field(min_length=1, max_length=300)
+    # Причину ребёнок видит на карточке дела, поэтому из одних пробелов она не годится
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 
 
 class TaskOut(BaseModel):

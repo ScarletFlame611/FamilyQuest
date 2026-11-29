@@ -140,6 +140,11 @@ async def test_reject_returns_task_with_reason(client: AsyncClient, demo: DemoFa
     pending = (await client.get("/api/tasks/pending", headers=bearer(mama))).json()
     assert [(t["title"], t["assignee_name"]) for t in pending] == [("Убрать игрушки", "Маша")]
 
+    blank = await client.post(
+        f"/api/tasks/{toys}/reject", json={"reason": "   "}, headers=bearer(mama)
+    )
+    assert blank.status_code == 422
+
     rejected = await client.post(
         f"/api/tasks/{toys}/reject", json={"reason": "Машинки под кроватью"}, headers=bearer(mama)
     )

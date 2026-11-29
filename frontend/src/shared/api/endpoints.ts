@@ -106,6 +106,8 @@ export const api = {
     request<Task>("POST", `/api/tasks/${id}/mark`, { idempotencyKey: key }),
   confirm: (key: string, id: string) =>
     request<Task>("POST", `/api/tasks/${id}/confirm`, { idempotencyKey: key }),
+  reject: (key: string, id: string, reason: string) =>
+    request<Task>("POST", `/api/tasks/${id}/reject`, { body: { reason }, idempotencyKey: key }),
   revoke: (key: string, id: string, reason: string) =>
     request<Revoke>("POST", `/api/tasks/${id}/revoke`, { body: { reason }, idempotencyKey: key }),
   confirmAll: (key: string, taskIds: string[]) =>

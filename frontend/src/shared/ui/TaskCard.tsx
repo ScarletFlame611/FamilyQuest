@@ -76,8 +76,10 @@ export function TaskCard({
   const mark = useAction((key) => api.mark(key, task.id));
   const confirm = useAction((key) => api.confirm(key, task.id));
   const [revoking, setRevoking] = useState(false);
+  const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState("");
   const revoke = useAction((key) => api.revoke(key, task.id, reason.trim()));
+  const reject = useAction((key) => api.reject(key, task.id, reason.trim()));
   const mine = task.assignee_member_id === viewerId;
   const run = async (action: typeof take) => (await action.run()).ok && onChanged();
 
@@ -86,8 +88,44 @@ export function TaskCard({
     action = <CardAction label="🙋 Беру" tone="violet" state={take.state} onClick={() => void run(take)} />;
   else if (task.status === "assigned" && mine)
     action = <CardAction label="✓ Сделал" state={mark.state} onClick={() => void run(mark)} />;
+  else if (task.status === "marked" && viewerIsAdult && rejecting)
+    action = (
+      <>
+        <div className="kfield note">
+          {task.assignee_name}: дело вернётся без баллов, причину ребёнок увидит на карточке.
+        </div>
+        <input
+          className="pass small kfield"
+          value={reason}
+          maxLength={300}
+          onChange={(e) => setReason(e.target.value)}
+          placeholder="Что нужно доделать"
+        />
+        <CardAction
+          label="Вернуть"
+          tone="soft"
+          state={reject.state}
+          onClick={async () => {
+            if (!reason.trim()) return;
+            if (!(await reject.run()).ok) return;
+            onNotice?.(`«${task.title}» вернули: ${reason.trim()}`);
+            onChanged();
+          }}
+        />
+        <button className="kact soft" onClick={() => setRejecting(false)}>
+          Не возвращать
+        </button>
+      </>
+    );
   else if (task.status === "marked" && viewerIsAdult)
-    action = <CardAction label="Подтвердить" state={confirm.state} onClick={() => void run(confirm)} />;
+    action = (
+      <>
+        <CardAction label="Подтвердить" state={confirm.state} onClick={() => void run(confirm)} />
+        <button className="kact soft" onClick={() => setRejecting(true)}>
+          Вернуть
+        </button>
+      </>
+    );
   else if (task.status === "confirmed" && viewerIsAdult && revoking)
     action = (
       <>

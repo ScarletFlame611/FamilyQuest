@@ -82,6 +82,7 @@ export function HomeScreen() {
   const purchases = useLoad(api.pendingPurchases);
   const { data: me } = useLoad(api.me);
   const avatars = useAvatars();
+  const [notice, setNotice] = useState("");
 
   const toChildMode = () => navigate("/child-mode");
 
@@ -95,6 +96,11 @@ export function HomeScreen() {
       <div className="cols">
         <Block title="Ждут подтверждения" count={tasks.data?.length}>
           <LoadState state={tasks} />
+          {notice && (
+            <div className="note" role="status">
+              {notice}
+            </div>
+          )}
           {tasks.data && !tasks.data.length && <Empty emoji="✅" text="Нет дел, которые ждут проверки." />}
           <div className="list">
             {tasks.data?.map((task) => (
@@ -105,6 +111,7 @@ export function HomeScreen() {
                 viewerIsAdult
                 avatars={avatars}
                 onChanged={tasks.reload}
+                onNotice={setNotice}
               />
             ))}
           </div>
