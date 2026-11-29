@@ -61,7 +61,7 @@ export function TaskScreen({ id }: { id: string }) {
     <>
       <SubHeader back={task.status === "open" ? "/kid/board" : "/kid"} />
       <div className="focus">
-        <Tile emoji={look.emoji} tint={look.tint} hero />
+        <Tile emoji={look.emoji} tint={look.tint} picture={look.picture} hero />
         <h1>{task.title}</h1>
         <PointsChip points={task.points} />
         {task.description && <div className="note">{task.description}</div>}

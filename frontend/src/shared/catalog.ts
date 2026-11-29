@@ -1,6 +1,11 @@
 import type { AgeGroup, GoalIcon, RewardIcon, TaskIcon } from "./api/types";
+import foldLaundry from "./pictures/fold-laundry.webp";
+import walkDog from "./pictures/walk-dog.webp";
+import waterPlant from "./pictures/water-plant.webp";
 
-type Look = { emoji: string; tint: string; label: string };
+// Картинка показывает само действие с персонажем: на тесте с детьми такие картинки
+// узнавали лучше, чем значки предметов, поэтому для частых дел они идут вместо эмодзи
+export type Look = { emoji: string; tint: string; label: string; picture?: string };
 
 // Тип Record по перечню из OpenAPI: новая иконка на бэкенде без картинки здесь
 // не соберётся, поэтому список иконок у фронтенда и бэкенда один
@@ -30,6 +35,9 @@ export const TASK_ICONS: Record<TaskIcon, Look> = {
   walk: { emoji: "🌳", tint: "#dcf3e2", label: "Прогулка" },
   call: { emoji: "📞", tint: "#ffe2ea", label: "Звонок" },
   baby: { emoji: "👶", tint: "#ffe6d2", label: "Малыш" },
+  water_plant: { emoji: "🪴", tint: "#dcf3e2", label: "Полить цветок", picture: waterPlant },
+  walk_dog: { emoji: "🐕", tint: "#fff0c2", label: "Погулять с собакой", picture: walkDog },
+  fold_laundry: { emoji: "🧺", tint: "#ffe6d2", label: "Сложить бельё", picture: foldLaundry },
 };
 
 export const REWARD_ICONS: Record<RewardIcon, Look> = {
@@ -67,7 +75,7 @@ export const TASK_PRESETS: Record<AgeGroup, TaskPreset[]> = {
     { title: "Заправить кровать", icon: "bed", points: 5 },
     { title: "Отнести грязную одежду в корзину", icon: "laundry", points: 5 },
     { title: "Разложить носки по парам", icon: "socks", points: 5 },
-    { title: "Полить цветок", icon: "plant", points: 5 },
+    { title: "Полить цветок", icon: "water_plant", points: 5 },
     { title: "Помочь накрыть на стол", icon: "dishes", points: 5 },
     { title: "Убрать свою тарелку со стола", icon: "dishes", points: 5 },
     { title: "Вытереть пыль", icon: "mop", points: 5 },
@@ -90,7 +98,7 @@ export const TASK_PRESETS: Record<AgeGroup, TaskPreset[]> = {
     { title: "Пропылесосить свою комнату", icon: "vacuum", points: 15 },
     { title: "Вынести мусор", icon: "trash", points: 10 },
     { title: "Разложить продукты после магазина", icon: "shopping", points: 10 },
-    { title: "Сложить чистое бельё", icon: "laundry", points: 10 },
+    { title: "Сложить чистое бельё", icon: "fold_laundry", points: 10 },
     { title: "Помыть свою посуду", icon: "dishes", points: 5 },
     { title: "Помочь с готовкой", icon: "cooking", points: 10 },
     { title: "Приготовить одежду на завтра", icon: "iron", points: 5 },
@@ -117,7 +125,7 @@ export const TASK_PRESETS: Record<AgeGroup, TaskPreset[]> = {
     { title: "Пропылесосить квартиру", icon: "vacuum", points: 20 },
     { title: "Помыть пол", icon: "mop", points: 20 },
     { title: "Приготовить завтрак", icon: "cooking", points: 20 },
-    { title: "Погулять с собакой", icon: "cat", points: 15 },
+    { title: "Погулять с собакой", icon: "walk_dog", points: 15 },
     { title: "Сходить в магазин", icon: "shopping", points: 15 },
     { title: "Сделать домашнее задание", icon: "homework", points: 15 },
     { title: "Почитать книгу", icon: "reading", points: 10 },

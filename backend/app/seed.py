@@ -109,7 +109,7 @@ async def seed_demo_family(
     for title, icon, points in [
         ("Убрать игрушки", TaskIcon.TOYS, 10),
         ("Покормить кота", TaskIcon.CAT, 5),
-        ("Полить цветы", TaskIcon.PLANT, 5),
+        ("Полить цветы", TaskIcon.WATER_PLANT, 5),
     ]:
         await tasks.create_task(session, family_id, mama, title, icon, points, masha)
     for author, title, icon, points in [

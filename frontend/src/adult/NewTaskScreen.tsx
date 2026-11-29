@@ -7,10 +7,13 @@ import { navigate } from "../shared/lib/router";
 import { useAction } from "../shared/lib/useAction";
 import { useLoad } from "../shared/lib/useLoad";
 import { ActionButton } from "../shared/ui/ActionButton";
-import { Title } from "../shared/ui/layout";
+import { Tile, Title } from "../shared/ui/layout";
 import { AdultLayout } from "./AdultLayout";
 
-const ICONS = Object.keys(TASK_ICONS) as TaskIcon[];
+// Картинки действий ребёнок узнаёт лучше значков, поэтому в сетке они идут первыми
+const ICONS = (Object.keys(TASK_ICONS) as TaskIcon[]).sort(
+  (a, b) => Number(!!TASK_ICONS[b].picture) - Number(!!TASK_ICONS[a].picture),
+);
 const BOARD = "board";
 // На телефоне двадцать готовых дел занимают несколько экранов, поэтому сначала видны первые
 const PRESETS_SHOWN = 6;
@@ -26,9 +29,7 @@ function Presets({ age, chosen, onPick }: { age: AgeGroup; chosen: string; onPic
       <div className="presets">
         {shown.map((p) => (
           <button key={p.title} className={p.title === chosen ? "on" : ""} onClick={() => onPick(p)}>
-            <span className="tile" style={{ ["--tint" as string]: TASK_ICONS[p.icon].tint }}>
-              {TASK_ICONS[p.icon].emoji}
-            </span>
+            <Tile {...TASK_ICONS[p.icon]} />
             <span className="name">{p.title}</span>
             <span className="price">{p.points} ⭐</span>
           </button>
@@ -139,9 +140,7 @@ export function NewTaskScreen() {
                   onClick={() => setIcon(id)}
                   aria-pressed={id === icon}
                 >
-                  <span className="tile" style={{ ["--tint" as string]: TASK_ICONS[id].tint }}>
-                    {TASK_ICONS[id].emoji}
-                  </span>
+                  <Tile {...TASK_ICONS[id]} />
                   {TASK_ICONS[id].label}
                 </button>
               ))}
