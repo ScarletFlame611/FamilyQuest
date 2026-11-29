@@ -8,7 +8,7 @@ import { useAction } from "../shared/lib/useAction";
 import { useLoad } from "../shared/lib/useLoad";
 import { ActionButton } from "../shared/ui/ActionButton";
 import { clearHandoverHint, showHandoverHint } from "../child/handoverHint";
-import { Title } from "../shared/ui/layout";
+import { Empty, Title } from "../shared/ui/layout";
 import { AdultLayout } from "./AdultLayout";
 
 export function ChildModeScreen() {
@@ -33,6 +33,14 @@ export function ChildModeScreen() {
       <Title text="Детский режим" hint="Ребёнок увидит только свои дела, баланс, награды и копилку. Вернуться можно по PIN-коду." />
       <section className="panel">
         <h2>Кто будет играть</h2>
+        {family && !children.length && (
+          <>
+            <Empty emoji="🧒" text="В семье пока нет детей." />
+            <button className="cta violet" onClick={() => navigate("/children/new")}>
+              Добавить ребёнка
+            </button>
+          </>
+        )}
         <div className="choices">
           {children.map((child) => (
             <button
@@ -44,9 +52,11 @@ export function ChildModeScreen() {
             </button>
           ))}
         </div>
-        <ActionButton state={start.state} className="cta violet" onClick={() => void begin()}>
-          Включить детский режим
-        </ActionButton>
+        {!!children.length && (
+          <ActionButton state={start.state} className="cta violet" onClick={() => void begin()}>
+            Включить детский режим
+          </ActionButton>
+        )}
         {noPin && (
           <button className="btn soft" onClick={() => navigate("/pin")}>
             Задать PIN-код

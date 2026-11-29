@@ -59,7 +59,23 @@ export const GOAL_ICONS: Record<GoalIcon, Look> = {
   sea: { emoji: "🌊", tint: "#e3ecff", label: "Море" },
 };
 
-const AVATARS: Record<string, string> = { woman: "👩", man: "👨", fox: "🦊", panda: "🐼" };
+// Аватар ребёнка выбирают из зверят: младший узнаёт себя по картинке, а не по имени
+export const CHILD_AVATARS: Record<string, { emoji: string; label: string }> = {
+  fox: { emoji: "🦊", label: "Лиса" },
+  panda: { emoji: "🐼", label: "Панда" },
+  cat: { emoji: "🐱", label: "Кот" },
+  bear: { emoji: "🐻", label: "Медведь" },
+  rabbit: { emoji: "🐰", label: "Заяц" },
+  frog: { emoji: "🐸", label: "Лягушка" },
+  tiger: { emoji: "🐯", label: "Тигр" },
+  owl: { emoji: "🦉", label: "Сова" },
+};
+
+const AVATARS: Record<string, string> = {
+  woman: "👩",
+  man: "👨",
+  ...Object.fromEntries(Object.entries(CHILD_AVATARS).map(([id, look]) => [id, look.emoji])),
+};
 
 export function avatar(id: string): string {
   return AVATARS[id] ?? "🙂";

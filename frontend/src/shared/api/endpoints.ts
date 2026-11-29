@@ -3,6 +3,7 @@ import { request, requestFile } from "./client";
 import type {
   AcceptInvite,
   Balance,
+  ChildCreate,
   ChildEventType,
   ChildSession,
   ConfirmAll,
@@ -14,6 +15,7 @@ import type {
   InviteInfo,
   InviteLink,
   Me,
+  Member,
   MemberBalance,
   Purchase,
   RewardAdmin,
@@ -69,6 +71,7 @@ export const api = {
 
   me: () => request<Me>("GET", "/api/me"),
   family: () => request<Family>("GET", "/api/family"),
+  addChild: (body: ChildCreate) => request<Member>("POST", "/api/family/children", { body }),
   setPin: (currentPassword: string, pin: string) =>
     request<void>("PUT", "/api/family/pin", { body: { current_password: currentPassword, pin } }),
 
