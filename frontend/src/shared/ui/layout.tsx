@@ -38,10 +38,21 @@ export function Empty({ emoji, text }: { emoji: string; text: string }) {
   );
 }
 
-export function Tile({ emoji, tint, hero }: { emoji: string; tint: string; hero?: boolean }) {
+export function Tile({
+  emoji,
+  tint,
+  picture,
+  hero,
+}: {
+  emoji: string;
+  tint: string;
+  picture?: string;
+  hero?: boolean;
+}) {
+  const shape = hero ? "hero" : "tile";
   return (
-    <span className={hero ? "hero" : "tile"} style={{ ["--tint" as string]: tint }}>
-      {emoji}
+    <span className={picture ? `${shape} pic` : shape} style={{ ["--tint" as string]: tint }}>
+      {picture ? <img src={picture} alt="" /> : emoji}
     </span>
   );
 }

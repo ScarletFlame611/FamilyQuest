@@ -14,7 +14,7 @@ function CardShell({
   done,
   children,
 }: {
-  icon: { emoji: string; tint: string };
+  icon: { emoji: string; tint: string; picture?: string };
   title: string;
   meta: ReactNode;
   done?: boolean;
@@ -22,7 +22,7 @@ function CardShell({
 }) {
   return (
     <div className={`kcard ${done ? "done" : ""}`}>
-      <Tile emoji={icon.emoji} tint={icon.tint} />
+      <Tile emoji={icon.emoji} tint={icon.tint} picture={icon.picture} />
       <div>
         <div className="ktitle">{title}</div>
         <div className="kmeta">{meta}</div>

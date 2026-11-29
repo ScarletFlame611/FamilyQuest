@@ -32,7 +32,7 @@ export function DoneScreen({ id }: { id: string }) {
   return (
     <div className="focus" onClick={() => navigate("/kid", { replace: true })}>
       <div className="burst">
-        {look && <Tile emoji={look.emoji} tint={look.tint} hero />}
+        {look && <Tile emoji={look.emoji} tint={look.tint} picture={look.picture} hero />}
         {BURST.map(([dx, dy]) => (
           <span key={dx + dy} style={{ ["--dx" as string]: dx, ["--dy" as string]: dy }}>
             ⭐

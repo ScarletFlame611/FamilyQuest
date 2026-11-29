@@ -104,7 +104,7 @@ export function TaskCard({
       onClick={() => navigate(`/kid/task/${task.id}`)}
       aria-label={task.title}
     >
-      <Tile emoji={look.emoji} tint={look.tint} />
+      <Tile emoji={look.emoji} tint={look.tint} picture={look.picture} />
       <span className="tname">
         {task.title}
         {onBoard && (
