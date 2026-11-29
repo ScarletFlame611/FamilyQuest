@@ -6,7 +6,7 @@ import { GOAL_ICONS } from "../shared/catalog";
 import { useAction } from "../shared/lib/useAction";
 import { useLoad } from "../shared/lib/useLoad";
 import { ActionButton } from "../shared/ui/ActionButton";
-import { GoalView } from "../shared/ui/GoalView";
+import { GoalView, PastGoals } from "../shared/ui/GoalView";
 import { Title } from "../shared/ui/layout";
 import { AdultLayout } from "./AdultLayout";
 
@@ -91,6 +91,8 @@ export function AdultGoalScreen() {
       {goal && <GoalView goal={goal} viewerId={me?.id ?? null} />}
       {/* Новую цель можно начать, только когда прежняя накоплена или её нет */}
       {(goal?.reached || (error && !goal)) && <NewGoal onCreated={reload} />}
+      {/* С новой целью прежняя переезжает в список прошлых, поэтому он загружается заново */}
+      <PastGoals key={goal?.id} viewerId={me?.id ?? null} />
     </AdultLayout>
   );
 }

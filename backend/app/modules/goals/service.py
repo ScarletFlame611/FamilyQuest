@@ -132,6 +132,55 @@ async def list_goals(session: AsyncSession, family_id: uuid.UUID) -> list[GoalSu
     return summaries
 
 
+@dataclass(frozen=True)
+class PastGoal:
+    id: uuid.UUID
+    title: str
+    icon: str
+    target: int
+    progress: int
+    reached_at: datetime
+    contributions: list[Contribution]
+
+
+async def past_goals(session: AsyncSession, family_id: uuid.UUID) -> list[PastGoal]:
+    """Возвращает достигнутые цели семьи от новой к старой с итогом и вкладом каждого участника."""
+    goals = await session.scalars(
+        select(Goal)
+        .where(Goal.family_id == family_id, Goal.is_active.is_(False))
+        .order_by(Goal.created_at.desc())
+    )
+    members = await families.list_members(session, family_id)
+    result = []
+    for goal in goals:
+        progress = await _progress(session, goal)
+        # Неактивной цель становится только при создании следующей, а это
+        # возможно лишь после достижения; проверка страхует от старых данных
+        if progress.reached_at is None:
+            continue
+        contributions = sorted(
+            (
+                Contribution(m.id, m.name, m.avatar, m.role, progress.by_member[m.id])
+                for m in members
+                if progress.by_member.get(m.id, 0) > 0
+            ),
+            key=lambda c: c.points,
+            reverse=True,
+        )
+        result.append(
+            PastGoal(
+                id=goal.id,
+                title=goal.title,
+                icon=goal.icon,
+                target=goal.target,
+                progress=sum(progress.by_member.values()),
+                reached_at=progress.reached_at,
+                contributions=contributions,
+            )
+        )
+    return result
+
+
 async def get_active_goal(session: AsyncSession, family_id: uuid.UUID) -> GoalView:
     """Возвращает активную цель с прогрессом, вкладом каждого участника и лентой начислений."""
     goal = await session.scalar(select(Goal).where(Goal.family_id == family_id, Goal.is_active))

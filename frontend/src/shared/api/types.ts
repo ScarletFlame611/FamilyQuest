@@ -26,6 +26,7 @@ export type RewardCreate = Schemas["RewardCreateIn"];
 export type RewardUpdate = Schemas["RewardUpdateIn"];
 export type Purchase = Schemas["PurchaseOut"];
 export type Goal = Schemas["GoalOut"];
+export type PastGoal = Schemas["PastGoalOut"];
 export type GoalIcon = Schemas["GoalIcon"];
 export type GoalCreate = Schemas["GoalCreateIn"];
 export type ChildEventType = Schemas["ChildEventType"];

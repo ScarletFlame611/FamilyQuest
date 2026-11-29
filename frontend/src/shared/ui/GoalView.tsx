@@ -1,4 +1,6 @@
+import { api } from "../api/endpoints";
 import type { Goal } from "../api/types";
+import { useLoad } from "../lib/useLoad";
 import { GOAL_ICONS, avatar } from "../catalog";
 import { Block, Empty, Tile } from "./layout";
 
@@ -81,5 +83,34 @@ export function GoalView({
         </Block>
       </div>
     </div>
+  );
+}
+
+// Достигнутые цели остаются в копилке: семья видит, на что уже накопила вместе.
+// Пока прошлых целей нет или они не загрузились, блока нет, а сам экран цели работает
+export function PastGoals({ viewerId }: { viewerId: string | null }) {
+  const { data } = useLoad(api.pastGoals);
+  if (!data?.length) return null;
+  return (
+    <Block title="Уже накопили">
+      <div className="members">
+        {data.map((goal) => (
+          <div key={goal.id} className="mem">
+            <div className="av">{GOAL_ICONS[goal.icon].emoji}</div>
+            <div>
+              <div className="who">{goal.title}</div>
+              <span className="who-gave">
+                {new Date(goal.reached_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}
+                {": "}
+                {goal.contributions
+                  .map((c) => `${c.member_id === viewerId ? "ты" : c.name}\u00a0${c.points}`)
+                  .join(", ")}
+              </span>
+            </div>
+            <span className="n">{goal.progress}</span>
+          </div>
+        ))}
+      </div>
+    </Block>
   );
 }

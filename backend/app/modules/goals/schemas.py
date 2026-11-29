@@ -31,6 +31,17 @@ class FeedItemOut(BaseModel):
     created_at: datetime
 
 
+class PastGoalOut(BaseModel):
+    id: uuid.UUID
+    title: str
+    icon: GoalIcon
+    target: int
+    progress: int
+    reached_at: datetime
+    # Только участники, которые что-то заработали для этой цели, от большего вклада к меньшему
+    contributions: list[ContributionOut]
+
+
 class GoalOut(BaseModel):
     id: uuid.UUID
     title: str
