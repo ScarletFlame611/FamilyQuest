@@ -9,6 +9,7 @@ export type InviteLink = Schemas["InviteOut"];
 export type InviteInfo = Schemas["InviteInfoOut"];
 export type AcceptInvite = Schemas["AcceptInviteIn"];
 export type Member = Schemas["MemberOut"];
+export type ChildCreate = Schemas["ChildCreateIn"];
 export type Task = Schemas["TaskOut"];
 export type TaskCreate = Schemas["TaskCreateIn"];
 export type TaskIcon = Schemas["TaskIcon"];

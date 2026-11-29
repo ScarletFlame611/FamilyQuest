@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+import { AddChildScreen } from "./adult/AddChildScreen";
 import { AdultGoalScreen } from "./adult/AdultGoalScreen";
 import { AdultTasksScreen } from "./adult/AdultTasksScreen";
 import { ChildModeScreen } from "./adult/ChildModeScreen";
@@ -30,6 +31,7 @@ const ADULT_SCREENS: Record<string, () => JSX.Element> = {
   "/rewards": RewardsScreen,
   "/history": HistoryScreen,
   "/invite": InviteScreen,
+  "/children/new": AddChildScreen,
   "/pin": PinScreen,
   "/child-mode": ChildModeScreen,
   "/sessions": SessionsScreen,
