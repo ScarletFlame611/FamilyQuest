@@ -5,7 +5,7 @@ from fastapi import APIRouter, Response, status
 from app.core.idempotency import IdempotencyKeyHeader, run_idempotent
 from app.deps import AdultDep, MemberDep, SessionDep
 from app.modules.goals import service
-from app.modules.goals.schemas import GoalCreateIn, GoalOut
+from app.modules.goals.schemas import GoalCreateIn, GoalOut, PastGoalOut
 
 router = APIRouter(prefix="/api", tags=["goal"])
 
@@ -13,6 +13,11 @@ router = APIRouter(prefix="/api", tags=["goal"])
 @router.get("/goal")
 async def goal(member: MemberDep, session: SessionDep) -> GoalOut:
     return GoalOut(**asdict(await service.get_active_goal(session, member.family_id)))
+
+
+@router.get("/goals/past")
+async def past_goals(member: MemberDep, session: SessionDep) -> list[PastGoalOut]:
+    return [PastGoalOut(**asdict(g)) for g in await service.past_goals(session, member.family_id)]
 
 
 @router.post("/goal", response_model=GoalOut, status_code=status.HTTP_201_CREATED)

@@ -772,6 +772,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/goals/past": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Past Goals */
+        get: operations["past_goals_api_goals_past_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/family/exports": {
         parameters: {
             query?: never;
@@ -1221,6 +1238,28 @@ export interface components {
         PasswordIn: {
             /** Password */
             password: string;
+        };
+        /** PastGoalOut */
+        PastGoalOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            icon: components["schemas"]["GoalIcon"];
+            /** Target */
+            target: number;
+            /** Progress */
+            progress: number;
+            /**
+             * Reached At
+             * Format: date-time
+             */
+            reached_at: string;
+            /** Contributions */
+            contributions: components["schemas"]["ContributionOut"][];
         };
         /** PinErrorOut */
         PinErrorOut: {
@@ -2946,6 +2985,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    past_goals_api_goals_past_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PastGoalOut"][];
                 };
             };
         };

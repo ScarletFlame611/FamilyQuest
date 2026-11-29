@@ -17,6 +17,7 @@ import type {
   Me,
   Member,
   MemberBalance,
+  PastGoal,
   Purchase,
   RewardAdmin,
   RewardCreate,
@@ -148,6 +149,7 @@ export const api = {
     }),
 
   goal: () => request<Goal>("GET", "/api/goal"),
+  pastGoals: () => request<PastGoal[]>("GET", "/api/goals/past"),
   createGoal: (key: string, body: GoalCreate) =>
     request<Goal>("POST", "/api/goal", { body, idempotencyKey: key }),
 
