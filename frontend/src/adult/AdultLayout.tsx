@@ -27,11 +27,13 @@ const SECTION_OF: Record<string, string> = {
   "/child-mode": "/more",
 };
 
-export function AdultLayout({ children }: { children: ReactNode }) {
+// balanceVersion меняет экран, на котором взрослый отметил своё дело или отменил его
+// подтверждение: адрес при этом прежний, а баллы в шапке уже другие
+export function AdultLayout({ children, balanceVersion }: { children: ReactNode; balanceVersion?: number }) {
   const path = usePath();
   const { data: me } = useLoad(api.me);
   const { data: balance, reload } = useLoad(api.balance);
-  useEffect(reload, [path, reload]);
+  useEffect(reload, [path, balanceVersion, reload]);
   const section = SECTION_OF[path];
 
   return (
