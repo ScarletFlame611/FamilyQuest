@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { TASK_ICONS } from "../shared/catalog";
 import { CHILD_SESSION, closeApp, openApp, stubApi } from "../testing/app";
 
 vi.setConfig({ testTimeout: 30_000 });
@@ -44,13 +45,17 @@ beforeEach(() => {
 afterEach(closeApp);
 
 describe("US-23: ребёнок узнаёт дело по картинке", () => {
-  it("в «Моих делах» у дела с картинкой персонаж, у остальных значок", async () => {
+  it("у каждой иконки дела есть картинка с персонажем", () => {
+    const missing = Object.entries(TASK_ICONS).filter(([, look]) => !look.picture);
+    expect(missing.map(([id]) => id)).toEqual([]);
+  });
+
+  it("в «Моих делах» у дел персонаж вместо значка", async () => {
     const container = await openApp("/kid");
-    const flower = container.querySelector('[aria-label="Полить цветы"]');
-    expect(flower?.querySelector(".tile.pic img")).not.toBeNull();
-    const bed = container.querySelector('[aria-label="Заправить кровать"]');
-    expect(bed?.querySelector("img")).toBeNull();
-    expect(bed?.textContent).toContain("🛏️");
+    for (const title of ["Полить цветы", "Заправить кровать"]) {
+      const card = container.querySelector(`[aria-label="${title}"]`);
+      expect(card?.querySelector(".tile.pic img")).not.toBeNull();
+    }
   });
 
   it("на экране дела картинка крупная", async () => {
