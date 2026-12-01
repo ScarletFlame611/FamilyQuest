@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { api } from "../shared/api/endpoints";
 import { navigate } from "../shared/lib/router";
 import { useLoad } from "../shared/lib/useLoad";
@@ -12,10 +14,12 @@ export function AdultTasksScreen() {
   const board = useLoad(api.board);
   const { data: me } = useLoad(api.me);
   const avatars = useAvatars();
+  const [balanceVersion, setBalanceVersion] = useState(0);
 
   function reloadAll() {
     my.reload();
     board.reload();
+    setBalanceVersion((v) => v + 1);
   }
 
   const card = (task: NonNullable<typeof my.data>[number]) => (
@@ -32,7 +36,7 @@ export function AdultTasksScreen() {
   const toNewTask = () => navigate("/tasks/new");
 
   return (
-    <AdultLayout>
+    <AdultLayout balanceVersion={balanceVersion}>
       <Title
         text="Мои дела"
         hint="Своё дело засчитывается сразу, без подтверждения"
