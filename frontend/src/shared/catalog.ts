@@ -1,43 +1,52 @@
 import type { AgeGroup, GoalIcon, RewardIcon, TaskIcon } from "./api/types";
-import foldLaundry from "./pictures/fold-laundry.webp";
-import walkDog from "./pictures/walk-dog.webp";
-import waterPlant from "./pictures/water-plant.webp";
+
+// Картинки лежат в pictures/ под именем иконки; что у каждой иконки дела есть
+// картинка, проверяет тест каталога
+const PICTURES = import.meta.glob<string>("./pictures/*.webp", { eager: true, import: "default" });
+const picture = (name: string) => PICTURES[`./pictures/${name}.webp`];
 
 // Картинка показывает само действие с персонажем: на тесте с детьми такие картинки
-// узнавали лучше, чем значки предметов, поэтому для частых дел они идут вместо эмодзи
+// узнавали лучше, чем значки предметов, поэтому у каждого дела она идёт вместо эмодзи.
+// Эмодзи остаются у наград и целей
 export type Look = { emoji: string; tint: string; label: string; picture?: string };
 
 // Тип Record по перечню из OpenAPI: новая иконка на бэкенде без картинки здесь
 // не соберётся, поэтому список иконок у фронтенда и бэкенда один
 export const TASK_ICONS: Record<TaskIcon, Look> = {
-  toys: { emoji: "🧸", tint: "#ffe6d2", label: "Игрушки" },
-  cat: { emoji: "🐱", tint: "#fff0c2", label: "Питомец" },
-  plant: { emoji: "🪴", tint: "#dcf3e2", label: "Цветы" },
-  trash: { emoji: "🗑️", tint: "#e3ecff", label: "Мусор" },
-  dishes: { emoji: "🍽️", tint: "#ffe2ea", label: "Посуда" },
-  socks: { emoji: "🧦", tint: "#ece6ff", label: "Носки" },
-  bed: { emoji: "🛏️", tint: "#e3ecff", label: "Кровать" },
-  laundry: { emoji: "🧺", tint: "#ffe6d2", label: "Стирка" },
-  shopping: { emoji: "🛒", tint: "#fff0c2", label: "Магазин" },
-  mop: { emoji: "🧽", tint: "#dcf3e2", label: "Уборка" },
-  iron: { emoji: "👕", tint: "#ece6ff", label: "Одежда" },
-  tools: { emoji: "🔧", tint: "#e3ecff", label: "Ремонт" },
-  vacuum: { emoji: "🧹", tint: "#ffe2ea", label: "Пылесос" },
-  cooking: { emoji: "🍳", tint: "#fff0c2", label: "Готовка" },
-  homework: { emoji: "📚", tint: "#e3ecff", label: "Уроки" },
-  reading: { emoji: "📖", tint: "#dcf3e2", label: "Чтение" },
-  backpack: { emoji: "🎒", tint: "#ffe6d2", label: "Рюкзак" },
-  sport: { emoji: "⚽", tint: "#dcf3e2", label: "Спорт" },
-  music: { emoji: "🎹", tint: "#ece6ff", label: "Музыка" },
-  morning: { emoji: "⏰", tint: "#fff0c2", label: "Утро" },
-  sleep: { emoji: "🌙", tint: "#ece6ff", label: "Сон" },
-  teeth: { emoji: "🪥", tint: "#e3ecff", label: "Зубы" },
-  walk: { emoji: "🌳", tint: "#dcf3e2", label: "Прогулка" },
-  call: { emoji: "📞", tint: "#ffe2ea", label: "Звонок" },
-  baby: { emoji: "👶", tint: "#ffe6d2", label: "Малыш" },
-  water_plant: { emoji: "🪴", tint: "#dcf3e2", label: "Полить цветок", picture: waterPlant },
-  walk_dog: { emoji: "🐕", tint: "#fff0c2", label: "Погулять с собакой", picture: walkDog },
-  fold_laundry: { emoji: "🧺", tint: "#ffe6d2", label: "Сложить бельё", picture: foldLaundry },
+  toys: { emoji: "🧸", tint: "#ffe6d2", label: "Игрушки", picture: picture("toys") },
+  cat: { emoji: "🐱", tint: "#fff0c2", label: "Питомец", picture: picture("cat") },
+  plant: { emoji: "🪴", tint: "#dcf3e2", label: "Цветы", picture: picture("plant") },
+  trash: { emoji: "🗑️", tint: "#e3ecff", label: "Мусор", picture: picture("trash") },
+  dishes: { emoji: "🍽️", tint: "#ffe2ea", label: "Посуда", picture: picture("dishes") },
+  socks: { emoji: "🧦", tint: "#ece6ff", label: "Носки", picture: picture("socks") },
+  bed: { emoji: "🛏️", tint: "#e3ecff", label: "Кровать", picture: picture("bed") },
+  laundry: { emoji: "🧺", tint: "#ffe6d2", label: "Стирка", picture: picture("laundry") },
+  shopping: { emoji: "🛒", tint: "#fff0c2", label: "Магазин", picture: picture("shopping") },
+  mop: { emoji: "🧽", tint: "#dcf3e2", label: "Уборка", picture: picture("mop") },
+  iron: { emoji: "👕", tint: "#ece6ff", label: "Одежда", picture: picture("iron") },
+  tools: { emoji: "🔧", tint: "#e3ecff", label: "Ремонт", picture: picture("tools") },
+  vacuum: { emoji: "🧹", tint: "#ffe2ea", label: "Пылесос", picture: picture("vacuum") },
+  cooking: { emoji: "🍳", tint: "#fff0c2", label: "Готовка", picture: picture("cooking") },
+  homework: { emoji: "📚", tint: "#e3ecff", label: "Уроки", picture: picture("homework") },
+  reading: { emoji: "📖", tint: "#dcf3e2", label: "Чтение", picture: picture("reading") },
+  backpack: { emoji: "🎒", tint: "#ffe6d2", label: "Рюкзак", picture: picture("backpack") },
+  sport: { emoji: "⚽", tint: "#dcf3e2", label: "Спорт", picture: picture("sport") },
+  music: { emoji: "🎹", tint: "#ece6ff", label: "Музыка", picture: picture("music") },
+  morning: { emoji: "⏰", tint: "#fff0c2", label: "Утро", picture: picture("morning") },
+  sleep: { emoji: "🌙", tint: "#ece6ff", label: "Сон", picture: picture("sleep") },
+  teeth: { emoji: "🪥", tint: "#e3ecff", label: "Зубы", picture: picture("teeth") },
+  walk: { emoji: "🌳", tint: "#dcf3e2", label: "Прогулка", picture: picture("walk") },
+  call: { emoji: "📞", tint: "#ffe2ea", label: "Звонок", picture: picture("call") },
+  baby: { emoji: "👶", tint: "#ffe6d2", label: "Малыш", picture: picture("baby") },
+  water_plant: { emoji: "🪴", tint: "#dcf3e2", label: "Полить цветок", picture: picture("water_plant") },
+  walk_dog: { emoji: "🐕", tint: "#fff0c2", label: "Погулять с собакой", picture: picture("walk_dog") },
+  fold_laundry: { emoji: "🧺", tint: "#ffe6d2", label: "Сложить бельё", picture: picture("fold_laundry") },
+  sweep: { emoji: "🧹", tint: "#dcf3e2", label: "Подмести", picture: picture("sweep") },
+  dog: { emoji: "🐕", tint: "#fff0c2", label: "Собака", picture: picture("dog") },
+  games: { emoji: "🎮", tint: "#ece6ff", label: "Игры", picture: picture("games") },
+  meal: { emoji: "🍔", tint: "#ffe6d2", label: "Еда", picture: picture("meal") },
+  treat: { emoji: "🍦", tint: "#ffe2ea", label: "Сладкое", picture: picture("treat") },
+  gift: { emoji: "🎁", tint: "#ece6ff", label: "Подарок", picture: picture("gift") },
 };
 
 export const REWARD_ICONS: Record<RewardIcon, Look> = {

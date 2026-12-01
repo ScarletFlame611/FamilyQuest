@@ -10,10 +10,7 @@ import { ActionButton } from "../shared/ui/ActionButton";
 import { Tile, Title } from "../shared/ui/layout";
 import { AdultLayout } from "./AdultLayout";
 
-// Картинки действий ребёнок узнаёт лучше значков, поэтому в сетке они идут первыми
-const ICONS = (Object.keys(TASK_ICONS) as TaskIcon[]).sort(
-  (a, b) => Number(!!TASK_ICONS[b].picture) - Number(!!TASK_ICONS[a].picture),
-);
+const ICONS = Object.keys(TASK_ICONS) as TaskIcon[];
 const BOARD = "board";
 // На телефоне двадцать готовых дел занимают несколько экранов, поэтому сначала видны первые
 const PRESETS_SHOWN = 6;

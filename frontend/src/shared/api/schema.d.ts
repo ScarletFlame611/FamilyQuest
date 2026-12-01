@@ -1472,7 +1472,7 @@ export interface components {
          * TaskIcon
          * @enum {string}
          */
-        TaskIcon: "toys" | "cat" | "plant" | "trash" | "dishes" | "socks" | "bed" | "laundry" | "shopping" | "mop" | "iron" | "tools" | "vacuum" | "cooking" | "homework" | "reading" | "backpack" | "sport" | "music" | "morning" | "sleep" | "teeth" | "walk" | "call" | "baby" | "water_plant" | "walk_dog" | "fold_laundry";
+        TaskIcon: "toys" | "cat" | "plant" | "trash" | "dishes" | "socks" | "bed" | "laundry" | "shopping" | "mop" | "iron" | "tools" | "vacuum" | "cooking" | "homework" | "reading" | "backpack" | "sport" | "music" | "morning" | "sleep" | "teeth" | "walk" | "call" | "baby" | "water_plant" | "walk_dog" | "fold_laundry" | "sweep" | "dog" | "games" | "meal" | "treat" | "gift";
         /** TaskOut */
         TaskOut: {
             /**

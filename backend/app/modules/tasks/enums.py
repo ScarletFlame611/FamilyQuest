@@ -37,6 +37,12 @@ class TaskIcon(StrEnum):
     WATER_PLANT = "water_plant"
     WALK_DOG = "walk_dog"
     FOLD_LAUNDRY = "fold_laundry"
+    SWEEP = "sweep"
+    DOG = "dog"
+    GAMES = "games"
+    MEAL = "meal"
+    TREAT = "treat"
+    GIFT = "gift"
 
 
 class TaskAction(StrEnum):
