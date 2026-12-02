@@ -1,27 +1,20 @@
+%%{init: {"c4": {"c4ShapeMargin": 90, "c4BoundaryInRow": 2, "c4ShapeInRow": 2}}}%%
 C4Deployment
 title C4 Deployment: стенд FamilyQuest из docker-compose.prod.yml
 accTitle: C4 Deployment: стенд FamilyQuest
-accDescr: Браузер телефона или ноутбука подключается по HTTPS к сервису web. На одной машине с Linux или Docker Desktop в Docker Compose работают web с Nginx и собранным веб-приложением, backend с двумя процессами Uvicorn, worker и db с PostgreSQL 16 и томом данных.
-Container(browser, "Веб-приложение", "React · браузер телефона или ноутбука", "Интерфейс взрослого и детский режим.")
-Deployment_Node(host, "Машина стенда", "Linux-сервер или ноутбук с Docker, порты 80 и 443") {
+accDescr: Веб-приложение работает в браузере телефона или ноутбука и подключается по HTTPS к сервису web. На одной машине с Linux или Docker Desktop в Docker Compose работают web с Nginx и собранным веб-приложением, backend с двумя процессами Uvicorn, worker и db с PostgreSQL 16 и томом данных.
+Deployment_Node(device, "Устройство пользователя", "Телефон или ноутбук, браузер") {
+    Container(browser, "Веб-приложение", "React, TypeScript", "Интерфейс взрослого и детский режим.")
+}
+Deployment_Node(host, "Машина стенда", "Linux или Docker Desktop, порты 80 и 443") {
     Deployment_Node(compose, "Docker Compose", "Проект familyquest-stand") {
-        Container(web, "Веб-сервер", "Nginx 1.27 · сервис web", "Отдаёт собранное веб-приложение, перенаправляет HTTP на HTTPS, передаёт /api в backend.")
-        Container(api, "API", "FastAPI, Uvicorn × 2 · сервис backend", "Права, дела, журнал баллов, награды, цели, детские сессии.")
-        Container(worker, "Фоновый обработчик", "Python · сервис worker", "Выполняет задания из очереди в базе.")
-        ContainerDb(db, "База данных", "PostgreSQL 16 · сервис db", "Все данные семьи на томе db-data.")
+        Container(web, "Веб-сервер", "Nginx 1.27, сервис web", "Отдаёт веб-приложение, перенаправляет HTTP на HTTPS, передаёт /api в backend.")
+        Container(api, "API", "FastAPI, Uvicorn × 2, сервис backend", "Права, дела, журнал баллов, награды, цели, детские сессии.")
+        Container(worker, "Фоновый обработчик", "Python, сервис worker", "Выполняет задания из очереди в базе.")
+        ContainerDb(db, "База данных", "PostgreSQL 16, сервис db", "Все данные семьи на томе db-data.")
     }
 }
-Rel_D(browser, web, "Открывает приложение и вызывает /api", "HTTPS :443")
-Rel_R(web, api, "Передаёт запросы /api", "HTTP :8000 в сети Compose")
-Rel_D(api, db, "Читает и пишет данные", "TCP :5432")
-Rel_L(worker, db, "Захватывает задания", "TCP :5432")
-UpdateRelStyle(browser, web, $offsetX="60", $offsetY="-40")
-UpdateRelStyle(web, api, $offsetX="-60", $offsetY="-40")
-UpdateRelStyle(api, db, $offsetX="10", $offsetY="-20")
-UpdateRelStyle(worker, db, $offsetX="-40", $offsetY="-30")
-UpdateElementStyle(browser, $bgColor="#6e4be3", $borderColor="#6e4be3")
-UpdateElementStyle(web, $bgColor="#595959", $borderColor="#595959")
-UpdateElementStyle(api, $bgColor="#6e4be3", $borderColor="#6e4be3")
-UpdateElementStyle(worker, $bgColor="#6e4be3", $borderColor="#6e4be3")
-UpdateElementStyle(db, $bgColor="#6e4be3", $borderColor="#6e4be3")
-UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
+Rel_R(browser, web, "Открывает, вызывает /api", "HTTPS :443")
+Rel_R(web, api, "Передаёт /api", "HTTP :8000")
+Rel_D(api, db, "Читает и пишет", "TCP :5432")
+Rel_R(worker, db, "Берёт задания", "TCP :5432")
