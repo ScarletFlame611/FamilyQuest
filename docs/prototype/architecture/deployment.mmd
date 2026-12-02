@@ -13,8 +13,12 @@ Deployment_Node(host, "Машина стенда", "Linux или Docker Desktop,
         ContainerDb(db, "База данных", "PostgreSQL 16, сервис db", "Все данные семьи на томе db-data.")
     }
 }
-Rel_R(browser, web, "Открывает, вызывает /api", "HTTPS :443")
+Rel_D(browser, web, "Открывает, вызывает /api", "HTTPS :443")
 Rel_R(web, api, "Передаёт /api", "HTTP :8000")
 Rel_D(api, db, "Читает и пишет", "TCP :5432")
 Rel_R(worker, db, "Берёт задания", "TCP :5432")
-UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="2")
+UpdateRelStyle(browser, web, $offsetX="10", $offsetY="-50")
+UpdateRelStyle(web, api, $offsetX="-40", $offsetY="-92")
+UpdateRelStyle(api, db, $offsetX="13", $offsetY="-13")
+UpdateRelStyle(worker, db, $offsetX="-40", $offsetY="-92")
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
