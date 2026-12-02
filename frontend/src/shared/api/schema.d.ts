@@ -1472,7 +1472,7 @@ export interface components {
          * TaskIcon
          * @enum {string}
          */
-        TaskIcon: "toys" | "cat" | "plant" | "trash" | "dishes" | "socks" | "bed" | "laundry" | "shopping" | "mop" | "iron" | "tools" | "vacuum" | "cooking" | "homework" | "reading" | "backpack" | "sport" | "music" | "morning" | "sleep" | "teeth" | "walk" | "call" | "baby" | "water_plant" | "walk_dog" | "fold_laundry" | "sweep" | "dog" | "games" | "meal" | "treat" | "gift";
+        TaskIcon: "toys" | "cat" | "plant" | "trash" | "dishes" | "socks" | "bed" | "laundry" | "shopping" | "mop" | "iron" | "tools" | "vacuum" | "cooking" | "homework" | "reading" | "backpack" | "sport" | "music" | "morning" | "sleep" | "teeth" | "walk" | "call" | "baby" | "tidy_toys" | "feed_cat" | "water_plant" | "take_out_trash" | "wash_dishes" | "pair_socks" | "make_bed" | "fold_laundry" | "go_shopping" | "mop_floor" | "iron_clothes" | "fix_tap" | "vacuum_floor" | "cook_food" | "do_homework" | "read_book" | "pack_backpack" | "play_ball" | "play_music" | "wake_up" | "go_to_sleep" | "brush_teeth" | "go_walk" | "phone_call" | "help_baby" | "walk_dog" | "sweep" | "games" | "meal" | "treat" | "gift";
         /** TaskOut */
         TaskOut: {
             /**

@@ -11,6 +11,8 @@ import { Tile, Title } from "../shared/ui/layout";
 import { AdultLayout } from "./AdultLayout";
 
 const ICONS = Object.keys(TASK_ICONS) as TaskIcon[];
+const PICTURE_ICONS = ICONS.filter((id) => TASK_ICONS[id].picture);
+const EMOJI_ICONS = ICONS.filter((id) => !TASK_ICONS[id].picture);
 const BOARD = "board";
 // На телефоне двадцать готовых дел занимают несколько экранов, поэтому сначала видны первые
 const PRESETS_SHOWN = 6;
@@ -66,6 +68,13 @@ export function NewTaskScreen() {
     setPoints(String(preset.points));
     setHint("");
   }
+
+  const iconButton = (id: TaskIcon) => (
+    <button key={id} className={id === icon ? "on" : ""} onClick={() => setIcon(id)} aria-pressed={id === icon}>
+      <Tile {...TASK_ICONS[id]} />
+      {TASK_ICONS[id].label}
+    </button>
+  );
 
   async function submit() {
     const value = Number(points);
@@ -128,19 +137,14 @@ export function NewTaskScreen() {
           </label>
           <div className="field">
             Иконка
-            <small>По ней дело узнает ребёнок, который ещё не читает</small>
-            <div className="icons">
-              {ICONS.map((id) => (
-                <button
-                  key={id}
-                  className={id === icon ? "on" : ""}
-                  onClick={() => setIcon(id)}
-                  aria-pressed={id === icon}
-                >
-                  <Tile {...TASK_ICONS[id]} />
-                  {TASK_ICONS[id].label}
-                </button>
-              ))}
+            <small>По ней дело узнает ребёнок, который ещё не читает. Подойдёт любая картинка или любой значок</small>
+            <span className="sub">Картинки</span>
+            <div className="icons roomy" aria-label="Картинки">
+              {PICTURE_ICONS.map(iconButton)}
+            </div>
+            <span className="sub">Значки</span>
+            <div className="icons" aria-label="Значки">
+              {EMOJI_ICONS.map(iconButton)}
             </div>
           </div>
           <label className="field">

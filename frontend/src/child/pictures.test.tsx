@@ -45,17 +45,21 @@ beforeEach(() => {
 afterEach(closeApp);
 
 describe("US-23: ребёнок узнаёт дело по картинке", () => {
-  it("у каждой иконки дела есть картинка с персонажем", () => {
-    const missing = Object.entries(TASK_ICONS).filter(([, look]) => !look.picture);
-    expect(missing.map(([id]) => id)).toEqual([]);
+  it("в наборе 31 картинка с персонажем и 25 обычных значков, и каждая картинка нашлась", () => {
+    const looks = Object.values(TASK_ICONS);
+    const pictures = looks.filter((look) => "picture" in look);
+    expect(pictures).toHaveLength(31);
+    expect(pictures.every((look) => look.picture)).toBe(true);
+    expect(looks.length - pictures.length).toBe(25);
   });
 
-  it("в «Моих делах» у дел персонаж вместо значка", async () => {
+  it("в «Моих делах» у дела с картинкой персонаж, у дела со значком эмодзи", async () => {
     const container = await openApp("/kid");
-    for (const title of ["Полить цветы", "Заправить кровать"]) {
-      const card = container.querySelector(`[aria-label="${title}"]`);
-      expect(card?.querySelector(".tile.pic img")).not.toBeNull();
-    }
+    const flower = container.querySelector('[aria-label="Полить цветы"]');
+    expect(flower?.querySelector(".tile.pic img")).not.toBeNull();
+    const bed = container.querySelector('[aria-label="Заправить кровать"]');
+    expect(bed?.querySelector("img")).toBeNull();
+    expect(bed?.textContent).toContain("🛏️");
   });
 
   it("на экране дела картинка крупная", async () => {
