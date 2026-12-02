@@ -1,4 +1,3 @@
-%%{init: {"c4": {"c4ShapeMargin": 90, "c4BoundaryInRow": 2, "c4ShapeInRow": 2}}}%%
 C4Deployment
 title C4 Deployment: стенд FamilyQuest из docker-compose.prod.yml
 accTitle: C4 Deployment: стенд FamilyQuest
@@ -18,3 +17,4 @@ Rel_R(browser, web, "Открывает, вызывает /api", "HTTPS :443")
 Rel_R(web, api, "Передаёт /api", "HTTP :8000")
 Rel_D(api, db, "Читает и пишет", "TCP :5432")
 Rel_R(worker, db, "Берёт задания", "TCP :5432")
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="2")
