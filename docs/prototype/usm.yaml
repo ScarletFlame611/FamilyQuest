@@ -163,7 +163,7 @@ features:
           then: "Создаются аккаунт и семья, пароль хранится только как хеш, повторная регистрация на ту же почту отклоняется."
     reference:
       label: Тесты регистрации
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_register.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_register.py
   - id: US-02
     task_id: U-01
     scenario_id: S-04
@@ -186,7 +186,7 @@ features:
           then: "Каждый раз он видит одно и то же сообщение об ошибке, после десятой попытки вход закрывается на 15 минут."
     reference:
       label: Тесты входа
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_auth.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_auth.py
   - id: US-03
     task_id: U-02
     scenario_id: S-04
@@ -206,7 +206,7 @@ features:
           then: "Сервер отвечает «не найдено», как будто такого объекта нет."
     reference:
       label: Тесты изоляции семей
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_isolation.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_isolation.py
   - id: US-04
     task_id: U-02
     scenario_id: S-04
@@ -229,7 +229,7 @@ features:
           then: "Профиль не создаётся."
     reference:
       label: Тесты профиля ребёнка
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_child_profile.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_child_profile.py
   - id: US-05
     task_id: U-03
     scenario_id: S-04
@@ -252,7 +252,7 @@ features:
           then: "PIN сохраняется, в базе лежит только его хеш."
     reference:
       label: Тесты детского режима
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_child_mode.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_child_mode.py
   - id: US-06
     task_id: U-04
     scenario_id: S-01
@@ -275,7 +275,7 @@ features:
           then: "Дело не создаётся: цена должна быть целым числом больше нуля."
     reference:
       label: Тесты дел
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-07
     task_id: U-06
     scenario_id: S-01
@@ -295,7 +295,7 @@ features:
           then: "Каждый раз открывается детский режим Маши, токенов взрослого в браузере нет."
     reference:
       label: Тесты детского режима в интерфейсе
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/App.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/App.test.tsx
   - id: US-08
     task_id: U-06
     scenario_id: S-01
@@ -318,7 +318,7 @@ features:
           then: "Не меньше 4 из 5 детей отмечают дело сами не дольше чем за минуту."
     reference:
       label: Тесты отметки дела
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-09
     task_id: U-07
     scenario_id: S-01
@@ -344,7 +344,7 @@ features:
           then: "Сервер отвечает 403, баланс не меняется."
     reference:
       label: Тесты начисления
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_ledger.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_ledger.py
   - id: US-10
     task_id: U-08
     scenario_id: S-01
@@ -364,7 +364,7 @@ features:
           then: "В шапке видно число звёздочек, равное сумме записей журнала, нажатие на него открывает экран звёздочек."
     reference:
       label: Тесты баланса
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_ledger.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_ledger.py
   - id: US-11
     task_id: U-02
     scenario_id: S-04
@@ -387,7 +387,7 @@ features:
           then: "Регистрация по ней не проходит."
     reference:
       label: Тесты приглашений
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_invites.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_invites.py
   - id: US-12
     task_id: U-02
     scenario_id: S-04
@@ -430,7 +430,7 @@ features:
           then: "В форме название, картинка и цена из подборки."
     reference:
       label: Тесты подборки дел
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/adult/TaskPresets.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/adult/TaskPresets.test.tsx
   - id: US-14
     task_id: U-04
     scenario_id: S-05
@@ -453,7 +453,7 @@ features:
           then: "Прогресс цели не изменился."
     reference:
       label: Тесты общей цели
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_goal.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_goal.py
   - id: US-15
     task_id: U-04
     scenario_id: S-01
@@ -476,7 +476,7 @@ features:
           then: "Дети её больше не видят в магазине, а уже купленную её всё ещё можно выдать."
     reference:
       label: Тесты наград
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_reward_management.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_reward_management.py
   - id: US-16
     task_id: U-04
     scenario_id: S-05
@@ -499,7 +499,7 @@ features:
           then: "Вторая цель не создаётся."
     reference:
       label: Тесты создания цели
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_goal_create.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_goal_create.py
   - id: US-17
     task_id: U-04
     scenario_id: S-01
@@ -519,7 +519,7 @@ features:
           then: "У ребёнка дело показано с этой иконкой."
     reference:
       label: Тесты формы дела
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/adult/TaskPresets.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/adult/TaskPresets.test.tsx
   - id: US-18
     task_id: U-05
     scenario_id: S-01
@@ -539,7 +539,7 @@ features:
           then: "Дела Маши в его списке нет."
     reference:
       label: Тесты назначения дел
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-19
     task_id: U-05
     scenario_id: S-03
@@ -559,7 +559,7 @@ features:
           then: "Дело видно и детям, и взрослым как свободное."
     reference:
       label: Тесты общей доски
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-20
     task_id: U-05
     scenario_id: S-03
@@ -579,7 +579,7 @@ features:
           then: "Дело назначено ему и пропало с доски."
     reference:
       label: Тесты взятия дела
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-21
     task_id: U-05
     scenario_id: S-03
@@ -599,7 +599,7 @@ features:
           then: "Дело достаётся одному из них, второму сервер отказывает."
     reference:
       label: Тесты взятия дела
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-22
     task_id: U-06
     scenario_id: S-01
@@ -619,7 +619,7 @@ features:
           then: "Видны назначенные дела, вчерашнего подтверждённого нет."
     reference:
       label: Тесты списка дел
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-23
     task_id: U-06
     scenario_id: S-01
@@ -642,7 +642,7 @@ features:
           then: "Дети называют не меньше 80% иконок правильно."
     reference:
       label: Тесты показа иконок и картинок
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/child/pictures.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/child/pictures.test.tsx
   - id: US-24
     task_id: U-06
     scenario_id: S-05
@@ -662,7 +662,7 @@ features:
           then: "Дело подтверждено сразу, её баланс и цель выросли на 25, в очередь проверки оно не попало."
     reference:
       label: Тесты дел взрослого
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_tasks.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_tasks.py
   - id: US-25
     task_id: U-07
     scenario_id: S-02
@@ -685,7 +685,7 @@ features:
           then: "Дело не возвращается, пока причина не написана."
     reference:
       label: Тесты возврата дела
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/adult/RejectTask.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/adult/RejectTask.test.tsx
   - id: US-26
     task_id: U-07
     scenario_id: S-02
@@ -708,7 +708,7 @@ features:
           then: "Отмена не проходит, окно отмены истекло."
     reference:
       label: Тесты отмены подтверждения
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_revoke.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_revoke.py
   - id: US-27
     task_id: U-07
     scenario_id: S-02
@@ -728,7 +728,7 @@ features:
           then: "На карточке строка «Вернули» с причиной, на экране звёздочек списание с той же причиной."
     reference:
       label: Тесты причины в детском режиме
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/child/reason.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/child/reason.test.tsx
   - id: US-28
     task_id: U-08
     scenario_id: S-01
@@ -748,7 +748,7 @@ features:
           then: "Видны начисление за дело, резерв и списание за награду с их названиями."
     reference:
       label: Тесты истории баллов
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_history.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_history.py
   - id: US-29
     task_id: U-10
     scenario_id: S-01
@@ -768,7 +768,7 @@ features:
           then: "Видны все нескрытые награды с иконкой и ценой."
     reference:
       label: Тесты магазина наград
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_rewards.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_rewards.py
   - id: US-30
     task_id: U-10
     scenario_id: S-01
@@ -788,7 +788,7 @@ features:
           then: "Награда за 30 доступна, у награды за 60 написано «ещё 20 ⭐»."
     reference:
       label: Тесты магазина наград
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_rewards.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_rewards.py
   - id: US-31
     task_id: U-10
     scenario_id: S-01
@@ -811,7 +811,7 @@ features:
           then: "Проходит только одна."
     reference:
       label: Тесты покупки
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_rewards.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_rewards.py
   - id: US-32
     task_id: U-10
     scenario_id: S-01
@@ -834,7 +834,7 @@ features:
           then: "Резерв снят, баланс для трат снова прежний."
     reference:
       label: Тесты выдачи наград
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_rewards.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_rewards.py
   - id: US-33
     task_id: U-10
     scenario_id: S-05
@@ -854,7 +854,7 @@ features:
           then: "На вкладке «Семья» надпись «Копилка полная!»."
     reference:
       label: Тесты достижения цели
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_goal_create.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_goal_create.py
   - id: US-34
     task_id: U-11
     scenario_id: S-05
@@ -874,7 +874,7 @@ features:
           then: "Видны прогресс цели и строка «Ты» с его вкладом 35."
     reference:
       label: Тесты прогресса цели
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_goal.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_goal.py
   - id: US-35
     task_id: U-11
     scenario_id: S-05
@@ -894,7 +894,7 @@ features:
           then: "В блоке «Недавно» есть дело Мамы с её именем."
     reference:
       label: Тесты вкладки «Семья»
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/child/ChildApp.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/child/ChildApp.test.tsx
   - id: US-36
     task_id: U-11
     scenario_id: S-05
@@ -914,7 +914,7 @@ features:
           then: "В таблице вклад каждого и его доля, сумма равна прогрессу цели."
     reference:
       label: Тесты таблицы вклада
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/adult/GoalContributions.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/adult/GoalContributions.test.tsx
   - id: US-37
     task_id: U-01
     scenario_id: S-04
@@ -954,7 +954,7 @@ features:
           then: "Открывается его семья без повторного входа."
     reference:
       label: Тесты обновления входа
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/shared/api/refresh.test.ts
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/shared/api/refresh.test.ts
   - id: US-39
     task_id: U-01
     scenario_id: S-04
@@ -974,7 +974,7 @@ features:
           then: "Открывается экран входа, старый токен обновления сервер отклоняет."
     reference:
       label: Тесты выхода
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_auth.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_auth.py
   - id: US-40
     task_id: U-01
     scenario_id: S-01
@@ -1157,7 +1157,7 @@ features:
           then: "Аккаунты, дела, баллы и журналы семьи удалены, войти в неё больше нельзя."
     reference:
       label: Тесты выгрузки данных семьи
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_family_export.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_family_export.py
   - id: US-49
     task_id: U-04
     scenario_id: S-01
@@ -1177,7 +1177,7 @@ features:
           then: "Дело создано с ценой 8."
     reference:
       label: Тесты подборки дел
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/adult/TaskPresets.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/adult/TaskPresets.test.tsx
   - id: US-50
     task_id: U-04
     scenario_id: S-01
@@ -1360,7 +1360,7 @@ features:
           then: "Остальные дела подтверждены, пропущенное названо в ответе."
     reference:
       label: Тесты подтверждения очереди
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_confirm_all.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_confirm_all.py
   - id: US-59
     task_id: U-07
     scenario_id: S-02
@@ -1380,7 +1380,7 @@ features:
           then: "Дело подтверждено, Маше начислены баллы."
     reference:
       label: Тесты подтверждения разными взрослыми
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_confirm_all.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_confirm_all.py
   - id: US-60
     task_id: U-07
     scenario_id: S-02
@@ -1420,7 +1420,7 @@ features:
           then: "В строке «Ты» 35."
     reference:
       label: Тесты вкладки «Семья»
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/child/ChildApp.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/child/ChildApp.test.tsx
   - id: US-62
     task_id: U-09
     scenario_id: S-01
@@ -1560,7 +1560,7 @@ features:
           then: "Видна запись о списании за «Мороженое»."
     reference:
       label: Тесты истории баллов
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_history.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_history.py
   - id: US-69
     task_id: U-10
     scenario_id: S-05
@@ -1580,7 +1580,7 @@ features:
           then: "Новая цель 0 из 50, вклад каждого участника в ней 0."
     reference:
       label: Тесты новой цели
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_goal_create.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_goal_create.py
   - id: US-70
     task_id: U-01
     scenario_id: S-04
@@ -2063,7 +2063,7 @@ features:
           then: "Ввод PIN блокируется, вернуться можно только по паролю аккаунта."
     reference:
       label: Тесты выхода по PIN
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_child_mode.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_child_mode.py
   - id: US-94
     task_id: U-07
     scenario_id: S-02
@@ -2086,7 +2086,7 @@ features:
           then: "Баланс 0, запись списания не считается заработком и не идёт в цель."
     reference:
       label: Тесты минуса на балансе
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_negative_balance.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_negative_balance.py
   - id: US-95
     task_id: U-06
     scenario_id: S-01
@@ -2109,7 +2109,7 @@ features:
           then: "Картинки действий стоят в начале сетки иконок."
     reference:
       label: Тесты картинок действий
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/frontend/src/child/pictures.test.tsx
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/frontend/src/child/pictures.test.tsx
   - id: US-96
     task_id: U-11
     scenario_id: S-05
@@ -2132,7 +2132,7 @@ features:
           then: "Итог прошлой цели не изменился."
     reference:
       label: Тесты прошлых целей
-      url: https://github.com/ScarletFlame611/FamilyQuest/blob/77df7b3e9933b6bdd408dd56762edf89225a236e/backend/tests/test_past_goals.py
+      url: https://github.com/ScarletFlame611/FamilyQuest/blob/prototype-2026-12/backend/tests/test_past_goals.py
 
 scope_changes:
   - id: SC-01
