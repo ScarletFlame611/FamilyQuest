@@ -47,14 +47,14 @@ workspace "FamilyQuest" "Архитектура прототипа FamilyQuest: 
 
         styles {
             element "Element" {
-                width 400
-                height 260
+                width 460
+                height 440
                 fontSize 28
             }
 
             element "Person" {
                 shape Person
-                height 300
+                height 520
                 background #4b2bb3
                 color #FFFFFF
             }
