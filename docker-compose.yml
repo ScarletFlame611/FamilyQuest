@@ -36,8 +36,11 @@ services:
     build: ./backend
     command: python -m app.worker run
     env_file: .env
+    environment:
+      MAIL_DIR: /mail
     volumes:
       - ./backend:/app
+      - ./mail:/mail
     depends_on:
       db:
         condition: service_healthy

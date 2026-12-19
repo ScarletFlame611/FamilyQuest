@@ -10,3 +10,4 @@ class JobStatus(StrEnum):
 
 class JobKind(StrEnum):
     FAMILY_EXPORT = "family_export"
+    PASSWORD_RESET = "password_reset"

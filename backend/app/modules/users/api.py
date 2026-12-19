@@ -9,8 +9,11 @@ from app.modules.users.schemas import (
     AcceptInviteIn,
     InviteInfoOut,
     LoginIn,
+    NewPasswordIn,
+    PasswordResetRequestIn,
     RefreshIn,
     RegisterIn,
+    ResetLinkOut,
     TokenOut,
 )
 
@@ -74,3 +77,25 @@ async def accept_invite(token: InviteToken, body: AcceptInviteIn, session: Sessi
     )
     await session.commit()
     return TokenOut(access_token=tokens.access_token, refresh_token=tokens.refresh_token)
+
+
+@router.post("/password-reset", status_code=status.HTTP_202_ACCEPTED)
+async def request_password_reset(body: PasswordResetRequestIn, session: SessionDep) -> None:
+    # Ответ не зависит от того, есть ли такая почта, чтобы форма не выдавала,
+    # кто зарегистрирован в сервисе
+    await service.request_password_reset(session, body.email)
+    await session.commit()
+
+
+ResetToken = Annotated[str, Path(min_length=16, max_length=100)]
+
+
+@router.get("/password-reset/{token}")
+async def reset_link(token: ResetToken, session: SessionDep) -> ResetLinkOut:
+    return ResetLinkOut(expires_at=await service.check_reset_link(session, token))
+
+
+@router.post("/password-reset/{token}", status_code=status.HTTP_204_NO_CONTENT)
+async def reset_password(token: ResetToken, body: NewPasswordIn, session: SessionDep) -> None:
+    await service.reset_password(session, token, body.password)
+    await session.commit()

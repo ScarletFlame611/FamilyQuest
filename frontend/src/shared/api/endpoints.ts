@@ -17,8 +17,11 @@ import type {
   Me,
   Member,
   MemberBalance,
+  NewPassword,
   PastGoal,
+  PasswordResetRequest,
   Purchase,
+  ResetLink,
   RewardAdmin,
   RewardCreate,
   RewardOffer,
@@ -67,6 +70,20 @@ export const api = {
       }),
     );
   },
+
+  requestPasswordReset: (body: PasswordResetRequest) =>
+    request<void>("POST", "/api/auth/password-reset", { body, auth: false }),
+
+  resetLink: (token: string) =>
+    request<ResetLink>("GET", `/api/auth/password-reset/${encodeURIComponent(token)}`, {
+      auth: false,
+    }),
+
+  resetPassword: (token: string, body: NewPassword) =>
+    request<void>("POST", `/api/auth/password-reset/${encodeURIComponent(token)}`, {
+      body,
+      auth: false,
+    }),
 
   createInvite: () => request<InviteLink>("POST", "/api/family/invites"),
 

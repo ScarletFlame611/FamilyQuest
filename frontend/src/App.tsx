@@ -12,8 +12,10 @@ import { KanbanScreen } from "./adult/KanbanScreen";
 import { LoginScreen } from "./adult/LoginScreen";
 import { MoreScreen } from "./adult/MoreScreen";
 import { FamilyDataScreen } from "./adult/FamilyDataScreen";
+import { ForgotPasswordScreen } from "./adult/ForgotPasswordScreen";
 import { NewTaskScreen } from "./adult/NewTaskScreen";
 import { PinScreen } from "./adult/PinScreen";
+import { ResetPasswordScreen } from "./adult/ResetPasswordScreen";
 import { RewardsScreen } from "./adult/RewardsScreen";
 import { SessionsScreen } from "./adult/SessionsScreen";
 import { ChildApp } from "./child/ChildApp";
@@ -48,20 +50,27 @@ export function App() {
   const role = session?.role ?? null;
   // Адрес из строки браузера ничего не решает: детская сессия всегда остаётся
   // в детском режиме, а взрослый экран открывается только с токеном взрослого
-  // Без входа доступны только страница входа и приглашение по ссылке
+  // Без входа доступны только вход, смена пароля и ссылки из приглашения и письма
   const allowed =
     role === "child"
       ? path.startsWith("/kid")
       : role === "adult"
         ? path in ADULT_SCREENS
-        : path === "/login" || path.startsWith("/join/");
+        : path === "/login" ||
+          path === "/forgot" ||
+          path.startsWith("/join/") ||
+          path.startsWith("/reset/");
 
   useEffect(() => {
     if (!allowed) navigate(homeOf(role), { replace: true });
   }, [allowed, role]);
 
   if (role === "child") return <ChildApp />;
-  if (role === null) return path.startsWith("/join/") ? <JoinScreen /> : <LoginScreen />;
+  if (role === null) {
+    if (path.startsWith("/join/")) return <JoinScreen />;
+    if (path.startsWith("/reset/")) return <ResetPasswordScreen />;
+    return path === "/forgot" ? <ForgotPasswordScreen /> : <LoginScreen />;
+  }
   const Screen = ADULT_SCREENS[path] ?? HomeScreen;
   return <Screen />;
 }

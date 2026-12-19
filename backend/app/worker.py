@@ -33,6 +33,7 @@ class Handler:
 
 HANDLERS = {
     JobKind.FAMILY_EXPORT: Handler(exports.run_export_job, exports.fail_export_job),
+    JobKind.PASSWORD_RESET: Handler(users.run_password_reset_job, users.skip_password_reset_job),
 }
 
 PURGE_EVERY = timedelta(hours=1)

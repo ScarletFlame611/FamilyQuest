@@ -5,6 +5,7 @@
 
 design/
 /exports/
+/mail/
 backups/
 
 .DS_Store
