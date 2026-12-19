@@ -1,6 +1,7 @@
 import uuid
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from argon2 import PasswordHasher
 from sqlalchemy import delete, func, select, update
@@ -13,9 +14,11 @@ from app.core.errors import (
     ConflictError,
     DomainError,
     InvalidInputError,
+    NotFoundError,
     TooManyAttemptsError,
     UnauthorizedError,
 )
+from app.core.mail import deliver
 from app.core.security import (
     AccessClaims,
     create_access_token,
@@ -26,7 +29,9 @@ from app.core.security import (
 )
 from app.modules.families import service as families
 from app.modules.families.enums import MemberRole
-from app.modules.users.models import RefreshToken, User
+from app.modules.jobs import service as jobs
+from app.modules.jobs.enums import JobKind
+from app.modules.users.models import PasswordReset, RefreshToken, User
 
 MAX_FAILED_LOGINS = 10
 LOGIN_LOCK = timedelta(minutes=15)
@@ -52,6 +57,14 @@ class WrongPasswordError(InvalidInputError):
 
 
 class EmailTakenError(ConflictError):
+    pass
+
+
+class ResetLinkNotFoundError(NotFoundError):
+    pass
+
+
+class ResetLinkUnavailableError(ConflictError):
     pass
 
 
@@ -226,4 +239,116 @@ async def revoke_child_session_tokens(session: AsyncSession, child_session_id: u
             RefreshToken.revoked_at.is_(None),
         )
         .values(revoked_at=now_utc())
+    )
+
+
+# Повторный запрос раньше этого срока не ставит новое письмо: так через форму
+# нельзя засыпать чужой ящик письмами
+PASSWORD_RESET_RESEND = timedelta(minutes=1)
+
+
+async def request_password_reset(session: AsyncSession, email: str) -> None:
+    """Ставит в очередь письмо со ссылкой для смены пароля, если такая почта зарегистрирована."""
+    # Блокировка аккаунта: два одновременных запроса не обойдут ограничение на повтор
+    user = await session.scalar(
+        select(User).where(func.lower(User.email) == email.strip().lower()).with_for_update()
+    )
+    if user is None:
+        return
+    now = now_utc()
+    recent = await session.scalar(
+        select(PasswordReset.id).where(
+            PasswordReset.user_id == user.id,
+            PasswordReset.created_at > now - PASSWORD_RESET_RESEND,
+        )
+    )
+    if recent:
+        return
+    ttl = timedelta(minutes=get_settings().password_reset_ttl_minutes)
+    reset = PasswordReset(user_id=user.id, expires_at=now + ttl)
+    session.add(reset)
+    await session.flush()
+    await jobs.enqueue(session, JobKind.PASSWORD_RESET, {"reset_id": str(reset.id)})
+
+
+async def run_password_reset_job(
+    session: AsyncSession,
+    payload: dict[str, str],
+    now: datetime,
+    finish: Callable[[], Awaitable[None]],
+) -> None:
+    """Придумывает токен смены пароля, сохраняет его хеш и отправляет письмо со ссылкой."""
+    reset = await session.get(PasswordReset, uuid.UUID(payload["reset_id"]), with_for_update=True)
+    if reset is None or reset.token_hash or reset.used_at or reset.expires_at <= now:
+        # Письмо уже ушло, ссылку погасили или она устарела, пока задание ждало очереди
+        await finish()
+        return
+    user = await session.get_one(User, reset.user_id)
+    token = new_refresh_token()
+    # finish проверяет, что задание всё ещё за этим воркером; письмо пишется после,
+    # чтобы опоздавший воркер не отправил вторую ссылку
+    await finish()
+    reset.token_hash = hash_refresh_token(token)
+    await session.flush()
+    settings = get_settings()
+    deliver(
+        user.email,
+        "Смена пароля в FamilyQuest",
+        f"Здравствуйте, {user.name}!\n\n"
+        "Кто-то, возможно вы, попросил сменить пароль в FamilyQuest. "
+        "Чтобы задать новый пароль, откройте ссылку:\n\n"
+        f"{settings.app_url.rstrip('/')}/reset/{token}\n\n"
+        f"Ссылка действует {settings.password_reset_ttl_minutes} минут и срабатывает один раз. "
+        "Если вы не просили сменить пароль, ничего делать не нужно: пароль останется прежним.\n",
+    )
+
+
+async def skip_password_reset_job(session: AsyncSession, payload: dict[str, str]) -> None:
+    """Ничего не меняет: без письма ссылка просто не появится, а человек запросит новую."""
+
+
+async def _valid_reset(session: AsyncSession, token: str) -> PasswordReset:
+    reset = await session.scalar(
+        select(PasswordReset)
+        .where(PasswordReset.token_hash == hash_refresh_token(token))
+        .with_for_update()
+    )
+    if reset is None:
+        raise ResetLinkNotFoundError("Ссылка не найдена. Запросите смену пароля ещё раз")
+    if reset.used_at is not None:
+        raise ResetLinkUnavailableError("Ссылка уже использована. Запросите новую")
+    if reset.expires_at <= now_utc():
+        raise ResetLinkUnavailableError("Ссылка устарела. Запросите новую")
+    return reset
+
+
+async def check_reset_link(session: AsyncSession, token: str) -> datetime:
+    """Проверяет, что ссылка смены пароля ещё действует, и возвращает срок её действия."""
+    return (await _valid_reset(session, token)).expires_at
+
+
+async def reset_password(session: AsyncSession, token: str, password: str) -> None:
+    """Меняет пароль по ссылке из письма, гасит все ссылки аккаунта и завершает его сессии."""
+    reset = await _valid_reset(session, token)
+    user = await session.get_one(User, reset.user_id, with_for_update=True)
+    user.password_hash = await hash_secret(password)
+    user.failed_logins = 0
+    user.login_locked_until = None
+    now = now_utc()
+    await session.execute(
+        update(PasswordReset)
+        .where(PasswordReset.user_id == user.id, PasswordReset.used_at.is_(None))
+        .values(used_at=now)
+    )
+    # Если пароль меняют из-за того, что его узнал кто-то ещё, старые входы
+    # на чужих устройствах не должны продолжать работать
+    membership = await families.get_adult_membership(session, user.id)
+    await session.execute(
+        update(RefreshToken)
+        .where(
+            RefreshToken.member_id == membership.member_id,
+            RefreshToken.role == MemberRole.ADULT,
+            RefreshToken.revoked_at.is_(None),
+        )
+        .values(revoked_at=now)
     )

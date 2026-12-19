@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 
 import { ApiError, NetworkError } from "../shared/api/client";
 import { api } from "../shared/api/endpoints";
+import { navigate } from "../shared/lib/router";
 import "../shared/styles/adult.css";
 
 export function LoginScreen() {
@@ -59,6 +60,9 @@ export function LoginScreen() {
           {pending ? "Входим…" : "Войти"}
         </button>
       </form>
+      <button className="cta soft" onClick={() => navigate("/forgot")}>
+        Забыл пароль
+      </button>
     </div>
   );
 }

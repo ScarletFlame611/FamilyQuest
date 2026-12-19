@@ -20,6 +20,12 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr
     access_token_ttl_minutes: int = 15
     refresh_token_ttl_days: int = 30
+    password_reset_ttl_minutes: int = 60
+
+    # Адрес веб-приложения для ссылок в письмах
+    app_url: str = "http://localhost:5173"
+    # Письма пока не уходят наружу, а сохраняются файлами .eml в этот каталог
+    mail_dir: str = "mail"
 
     cors_origins: list[str] = []
 

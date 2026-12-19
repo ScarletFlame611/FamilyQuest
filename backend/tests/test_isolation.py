@@ -28,9 +28,13 @@ def _calls(dependant) -> set:
     return found
 
 
-# Приглашение открывается по секретному токену из ссылки, а не по токену доступа:
-# его видит любой, у кого есть ссылка, и семья здесь берётся из самого приглашения
-BY_SECRET_LINK = {"/api/auth/invites/{token}", "/api/auth/invites/{token}/accept"}
+# Приглашение и смена пароля открываются по секретному токену из ссылки, а не по токену
+# доступа: их видит любой, у кого есть ссылка, а семья и аккаунт берутся из самой ссылки
+BY_SECRET_LINK = {
+    "/api/auth/invites/{token}",
+    "/api/auth/invites/{token}/accept",
+    "/api/auth/password-reset/{token}",
+}
 
 
 def routes_with_ids() -> list[tuple[str, str, bool]]:

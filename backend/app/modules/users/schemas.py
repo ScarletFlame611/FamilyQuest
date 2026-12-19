@@ -39,3 +39,16 @@ class AcceptInviteIn(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     # Аватары взрослых; детские профили по ссылке не создаются
     avatar: Literal["woman", "man"]
+
+
+class PasswordResetRequestIn(BaseModel):
+    # Формат почты не проверяется: ответ одинаковый для любой строки
+    email: str = Field(max_length=320)
+
+
+class ResetLinkOut(BaseModel):
+    expires_at: datetime
+
+
+class NewPasswordIn(BaseModel):
+    password: str = Field(min_length=8, max_length=200)
